@@ -1387,3 +1387,26 @@ h1, h2, h3, .glow-title, .victory-title {
     .hud-close-mobile { display: block; }
     .mobile-hud-btn { display: block; }
 }
+
+/* Passaggio motore 30 dicembre 2026: leggibilità, modali, offline, registro */
+.screen.active{animation:screenFade .22s ease both}
+@keyframes screenFade{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+.counter-pill button{min-width:44px;min-height:44px;font-size:1.25rem}
+.target-btn{min-height:52px;font-size:1rem}
+.role-icon-small img,.caller-icon img{width:42px;height:56px;object-fit:cover;border-radius:6px;border:1px solid var(--gold-dark);display:block}
+.caller-icon img{width:54px;height:72px;margin:0 auto}
+.app-message-card{max-width:520px;width:calc(100% - 32px);background:#10141f;color:#f4ead2}
+.app-message-body{white-space:pre-line;line-height:1.5;font-size:1rem;margin:14px 0;text-align:left}
+.app-message-actions{display:grid;gap:10px}
+.app-message-actions button{min-height:52px}
+.censore-choice-grid{display:grid;gap:10px}
+.room-qr-box{display:grid;justify-items:center;gap:8px;margin-top:12px;color:#cfc4a6;font-size:.85rem}
+.room-qr-box img{width:190px;height:190px;background:#fff;padding:8px;border-radius:12px}
+.dawn-box-label{display:block;font-family:'Cinzel',serif;color:var(--gold-bright);font-size:.78rem;letter-spacing:.08em;margin-bottom:8px}
+.dawn-secret-box,.secret-log-box{margin:14px 0;padding:14px;border:1px dashed var(--gold-dark);border-radius:10px;background:rgba(8,10,16,.88);color:#d8cda9;line-height:1.45;text-align:left}
+.dawn-secret-box:empty,.secret-log-box:empty{display:none}
+.hud-secret-log-title{font-family:'Cinzel',serif;color:var(--gold-bright);margin:16px 0 8px;font-size:.85rem}
+.hud-secret-log{font-size:.82rem;line-height:1.45;color:#cfc4a6;white-space:pre-line;padding-bottom:24px}
+body{font-size:16px}
+.saved-label,.subtitle,.role-faction-sub{color:#c9bfa5}
+@media (prefers-reduced-motion:reduce){.screen.active{animation:none}*{scroll-behavior:auto!important}}

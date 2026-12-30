@@ -2,12 +2,14 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Lupus in Fabula - Regia Narratore</title>
     
     <!-- PWA Setup & Favicon -->
-    <link rel="icon" type="image/png" href="assets/icon.png">
-    <link rel="apple-touch-icon" href="assets/icon.png">
+    <link rel="icon" type="image/png" href="assets/icon-192.png">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0b0e14">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Lupus">
@@ -45,6 +47,7 @@
             <!-- BARRA REGIA NARRATORE (EMERGENZA / STOP) -->
             <div id="narrator-control-bar" class="narrator-bar hidden">
                 <span class="bar-phase-indicator" id="bar-phase-text">PARTITA IN CORSO</span>
+                <button class="btn-emergency" id="btn-undo-action" onclick="undoLastAction()">↩ ANNULLA</button>
                 <button class="btn-emergency" onclick="openEmergencyModal()">⚙️ REGIA / STOP</button>
             </div>
 
@@ -54,7 +57,7 @@
                 <!-- 1. BANNER CON MASCHERA A SFUMATURA SU TUTTI I LATI -->
                 <div class="home-banner-wrapper">
                     <div class="home-banner-fade">
-                        <img src="assets/banner.png" onerror="this.classList.add('hidden'); document.getElementById('home-text-fallback').classList.remove('hidden');" class="home-hero-banner" alt="Lupus in Fabula Banner">
+                        <img src="assets/banner.webp" onerror="this.classList.add('hidden'); document.getElementById('home-text-fallback').classList.remove('hidden');" class="home-hero-banner" alt="Lupus in Fabula Banner">
                     </div>
                     
                     <div id="home-text-fallback" class="app-imperial-header hidden" style="margin-top: 10px;">
@@ -122,7 +125,7 @@
 
                 <!-- 3. VERA PERGAMENA REALE D'ATMOSFERA -->
                 <div class="real-parchment-scroll">
-                    <img src="assets/pergamena.png" onerror="this.style.display='none'" class="real-parchment-bg" alt="Pergamena Medievale">
+                    <img src="assets/pergamena.webp" onerror="this.style.display='none'" class="real-parchment-bg" alt="Pergamena Medievale">
                     <div class="real-parchment-content">
                         <p class="real-parchment-text" id="home-lore-text">Il silenzio cala sulla piazza di pietra. Chi tra voi nasconde zanne affilate nel buio?</p>
                     </div>
@@ -170,7 +173,7 @@
                 </div>
 
                 <div id="saved-players-section-local" class="saved-players-box hidden">
-                    <span class="saved-label">⚡ GIOCATORI FREQUENTI (CLOUD):</span>
+                    <span class="saved-label">⚡ GIOCATORI FREQUENTI (QUESTO TELEFONO):</span>
                     <div id="saved-players-chips-local" class="saved-chips-list"></div>
                 </div>
                 
@@ -202,6 +205,7 @@
 
                 <div class="prose-card" style="padding: 15px; margin-bottom: 25px;">
                     <label style="display:block; color:var(--gold); font-family:'Cinzel', serif; font-size:0.9rem; margin-bottom:8px; text-align:left;">IL TUO NOME (Senza Emoji):</label>
+                    <div id="online-saved-names" class="saved-chips-list" style="margin-bottom:10px;"></div>
                     <div class="player-input-card" style="margin-bottom:0;">
                         <input type="text" id="online-player-name" placeholder="Inserisci il tuo vero nome..." oninput="this.value = this.value.replace(/([\u2700-\u27BF]|[\uE000-\uF8FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|[\u2011-\u26FF]|\uD83E[\uDD10-\uDDFF])/g, '');">
                     </div>
@@ -231,6 +235,10 @@
                     <div style="background:var(--card-dark); border:1px solid var(--gold); border-radius:8px; padding:10px; margin-bottom:15px;">
                         <span style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase;">Codice Stanza:</span><br>
                         <strong id="display-room-code" style="font-size: 2rem; color:var(--gold-bright); letter-spacing: 4px;">----</strong>
+                        <div id="room-qr-box" class="room-qr-box hidden">
+                            <img id="room-qr-image" alt="QR per entrare nella stanza">
+                            <span>Scansiona per aprire l'app già sulla schermata di ingresso in lobby. Oppure inserisci il codice qui sopra.</span>
+                        </div>
                     </div>
                 </header>
 
@@ -285,7 +293,7 @@
                 <div class="card-scene" onclick="flipOnlineCard()">
                     <div class="card-3d" id="online-player-card-3d">
                         <div class="card-face card-back">
-                            <img src="assets/retro.png" onerror="this.classList.add('img-fallback-hidden')" class="card-image-layer" alt="Retro Carta">
+                            <img src="assets/retro.webp" onerror="this.classList.add('img-fallback-hidden')" class="card-image-layer" alt="Retro Carta">
                             <div class="card-frame fallback-layer">
                                 <div class="card-inner-icon">🐺</div>
                                 <span class="card-back-text">LUPUS IN FABULA</span>
@@ -326,7 +334,7 @@
                 <div class="card-scene" onclick="flipCardLocal()">
                     <div class="card-3d" id="player-card-local">
                         <div class="card-face card-back">
-                            <img src="assets/retro.png" onerror="this.classList.add('img-fallback-hidden')" class="card-image-layer" alt="Retro Carta">
+                            <img src="assets/retro.webp" onerror="this.classList.add('img-fallback-hidden')" class="card-image-layer" alt="Retro Carta">
                             <div class="card-frame fallback-layer">
                                 <div class="card-inner-icon">🐺</div>
                                 <span class="card-back-text">LUPUS IN FABULA</span>
@@ -362,7 +370,7 @@
                 <p class="subtitle">Schermata protetta per il passaggio</p>
                 
                 <div class="narrator-card-container">
-                    <img src="assets/narratore.png" onerror="this.style.display='none'" class="narrator-card-image" alt="Carta Narratore">
+                    <img src="assets/narratore.webp" onerror="this.style.display='none'" class="narrator-card-image" alt="Carta Narratore">
                 </div>
 
                 <div class="prose-card">
@@ -383,7 +391,7 @@
                 <h2 class="glow-title">Cala la Notte nel Villaggio</h2>
                 <p class="subtitle">Leggi ad alta voce per far chiudere gli occhi a tutti:</p>
                 <div class="village-landscape-wrapper">
-                    <img src="assets/villaggio.png" onerror="this.style.display='none'" class="village-landscape-img" alt="Paesaggio Villaggio">
+                    <img src="assets/villaggio.webp" onerror="this.style.display='none'" class="village-landscape-img" alt="Paesaggio Villaggio">
                 </div>
                 <div class="prose-card" id="dusk-story-text"></div>
                 <div class="center-btn-wrapper">
@@ -411,8 +419,9 @@
             <div id="screen-dawn" class="screen">
                 <h2 class="glow-title">L'Alba Sorge ☀️</h2>
                 <p class="subtitle">Leggi questo responso ad alta voce al villaggio:</p>
-                <div class="prose-card" id="dawn-story-text"></div>
+                <div class="prose-card dawn-public-box"><span class="dawn-box-label">DA LEGGERE AL VILLAGGIO</span><div id="dawn-story-text"></div></div>
                 <div class="dawn-summary-box" id="dawn-summary-box"></div>
+                <div class="dawn-secret-box" id="dawn-secret-box"></div>
                 <div class="center-btn-wrapper">
                     <button class="btn-gold-huge" onclick="startDayDiscussion()">APRI LA DISCUSSIONE DEL VILLAGGIO 🗣️</button>
                 </div>
@@ -457,6 +466,10 @@
                 <h1 id="victory-title" class="victory-title">VITTORIA!</h1>
                 <div class="title-separator"><span>✦</span> ✦ <span>✦</span></div>
                 <div class="prose-card victory-prose" id="victory-story"></div>
+                <div class="secret-log-box" id="victory-secret-log"></div>
+                <div class="center-btn-wrapper">
+                    <button class="btn-gold-action" onclick="shareSecretLog()">COPIA / CONDIVIDI RIEPILOGO</button>
+                </div>
                 <div class="center-btn-wrapper">
                     <button class="btn-gold-huge" onclick="location.reload()">MENU PRINCIPALE</button>
                 </div>
@@ -508,6 +521,8 @@
                 <div id="assassin-tracker-pips" class="assassin-pips"></div>
             </div>
             <div class="hud-list" id="hud-roster-list"></div>
+            <div class="hud-secret-log-title">REGISTRO SEGRETO</div>
+            <div class="hud-secret-log" id="hud-secret-log"></div>
         </aside>
 
         <button id="mobile-hud-btn" class="mobile-hud-btn hidden" onclick="toggleMobileHUD(true)">
@@ -541,6 +556,16 @@
 
     </div>
 
+    <div id="app-message-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card app-message-card">
+            <h2 class="glow-title" id="app-message-title" style="font-size:1.25rem;">Lupus in Fabula</h2>
+            <div id="app-message-body" class="app-message-body"></div>
+            <div id="app-message-actions" class="app-message-actions"></div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="engine.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
